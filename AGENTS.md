@@ -1,6 +1,6 @@
 # Working in this repository
 
-**It is a stub.** Read `README.md`, then `BOTTLES.md`, then `OPEN.md`, then the design it came from:
+**It is a stub, except `XRAY.md`, which is built.** Read `README.md`, then `BOTTLES.md`, then `OPEN.md`, then the design it came from:
 `civic-node/docs/proto-issues/library-the-knowledge-kind.md`.
 
 **If you arrived from outside the constellation, read [`ADOPTING.md`](ADOPTING.md) first instead.**

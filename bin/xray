@@ -1,0 +1,61 @@
+#!/usr/bin/env python3
+"""xray -- read an x-ray branch. Writing is a reader's job, never this tool's.
+
+  xray [-C REPO] list REV                every thing on REV: held or listed, and its readers
+  xray [-C REPO] find REV WORDS...       things whose lines, together, say every word
+  xray [-C REPO] show REV THING          a thing's lines, by reader
+  xray [-C REPO] hook                    install a pre-push hook keeping retain/ on the hosts in `git config library.lan`
+"""
+import argparse
+import subprocess
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from xray import record  # noqa: E402
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(prog="xray", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("-C", dest="repo", default=".")
+    sub = p.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("list").add_argument("rev")
+    f = sub.add_parser("find"); f.add_argument("rev"); f.add_argument("words", nargs="+")
+    s = sub.add_parser("show"); s.add_argument("rev"); s.add_argument("thing")
+    sub.add_parser("hook")
+    a = p.parse_args(argv)
+
+    if a.cmd == "list":
+        all_, _ = record.things(a.repo, a.rev)
+        for d, readers in sorted(all_.items()):
+            print(f"{d:48} {'held  ' if record.held(readers) else 'listed'} {' '.join(sorted(readers))}")
+        print(f"{len(all_)} things")
+    elif a.cmd == "find":
+        hits = record.find(a.repo, a.rev, a.words)
+        for d, used in hits:
+            print(d)
+            for ln in used:
+                print(f"    {ln}")
+        print(f"{len(hits)} found")
+    elif a.cmd == "show":
+        all_, worn = record.things(a.repo, a.rev)
+        if a.thing not in all_:
+            raise SystemExit(f"no thing {a.thing} on {a.rev}")
+        for ln in worn[a.thing]:
+            print(f"  (worn) {ln}")
+        for reader, lines in sorted(all_[a.thing].items()):
+            print(f"[{reader}]")
+            for ln in lines:
+                print(f"  {ln}")
+    elif a.cmd == "hook":
+        lan = subprocess.run(["git", "-C", a.repo, "config", "--get-all", "library.lan"], capture_output=True, text=True).stdout.split()
+        hooks = Path(record.git(a.repo, "rev-parse", "--git-path", "hooks").strip())
+        hooks = hooks if hooks.is_absolute() else Path(a.repo) / hooks
+        hooks.mkdir(parents=True, exist_ok=True)
+        (hooks / "pre-push").write_text(record.pre_push(lan))
+        (hooks / "pre-push").chmod(0o755)
+        print(f"hook      retain/ goes only to: {', '.join(lan) or 'nowhere (git config --add library.lan HOST)'}")
+
+
+if __name__ == "__main__":
+    main()
