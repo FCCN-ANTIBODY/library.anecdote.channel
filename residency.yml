@@ -35,6 +35,8 @@ wants:
     holds: "what the library says it has; generated from what is visible, never from what a held project says about itself"
     lifecycle: durable
     disposition: public
+    # A catalogue's entries are x-rays: lines about a thing, held or only listed. XRAY.md.
+    records: xray
 
   - label: intake
     holds: "unfiled arrivals, still inert, not yet placed"
