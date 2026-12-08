@@ -13,7 +13,9 @@ shape now live here, so a third user does not make a third copy.
 
 ## The record
 
-- **A branch holds the x-rays of one holding.** One commit per look. Never merged into `main`.
+- **A branch can mix sources.** Things from different places sit side by side on one branch, and
+  each says where it came from in its own lines (`url.`, `host.`, `found.by.`). A branch per source
+  or per station still works, but it is not required. One commit per look. Never merged into `main`.
 - **A thing is a folder.** Its name is a slug, never a local path.
 - **A reader writes one file in it, `<reader>.scopes`, and touches nothing else.** Any process can be
   a reader. Lines are flat and dotted ([`scopes.py`](xray/scopes.py)): `kind.pdf`, `acres.89..56`.
@@ -28,9 +30,15 @@ shape now live here, so a third user does not make a third copy.
 A library can x-ray what it holds. It can also list what it knows was released and does not hold:
 a city agenda PDF, a dataset's catalogue entry, a song someone else published.
 
-A listed thing is a folder with only a `release.scopes`: where it was published, when, and whatever
-the publisher said about it (`url.`, `published.`, `etag.`, `bytes.`). Once anything reads the bytes,
-another reader's file appears beside it and the thing is held. `bin/xray list` says which.
+**A thing is held when something here has its bytes.** That shows in one of two ways: a reader wrote
+a `hash.<algorithm>.<value>` line, which only reading the bytes can produce, or a file other than
+`.scopes` sits in the thing's own folder. Otherwise the thing is **listed**: lines were written about it,
+and nobody here has read it. Having a second reader does not make a thing held. A path, a route or a
+classification is only more description.
+
+`bin/xray list` says which, and **by whom**. The holder is the reader that wrote the hash, so a reader
+named for the place that ran it (`bay1-intake`) shows where the bytes are. On a mixed branch, that is
+how provenance travels: per reader and per line, not per branch.
 
 This is what lets flightplan, or a civic node, plan against a thing before it owns it, and what makes
 two libraries' records comparable. The custody claim ([README](README.md#holding-and-the-bytes-it-does-not-have))
