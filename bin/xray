@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """xray -- read an x-ray branch. Writing is a reader's job, never this tool's.
 
-  xray [-C REPO] list REV                every thing on REV: held or listed, and its readers
+  xray [-C REPO] list REV                every thing on REV: listed, or held and by whom; its readers
   xray [-C REPO] find REV WORDS...       things whose lines, together, say every word
   xray [-C REPO] show REV THING          a thing's lines, by reader
   xray [-C REPO] hook                    install a pre-push hook keeping retain/ on the hosts in `git config library.lan`
@@ -28,7 +28,9 @@ def main(argv=None):
     if a.cmd == "list":
         all_, _ = record.things(a.repo, a.rev)
         for d, readers in sorted(all_.items()):
-            print(f"{d:48} {'held  ' if record.held(readers) else 'listed'} {' '.join(sorted(readers))}")
+            by = record.held(readers)
+            said = sorted(r for r in readers if r != record.BYTES)
+            print(f"{d:48} {'held by ' + ','.join(by) if by else 'listed':24} {' '.join(said)}")
         print(f"{len(all_)} things")
     elif a.cmd == "find":
         hits = record.find(a.repo, a.rev, a.words)

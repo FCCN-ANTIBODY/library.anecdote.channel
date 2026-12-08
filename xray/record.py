@@ -18,7 +18,8 @@ def lines_at(repo, rev, path):
 
 def things(repo, rev):
     """folder -> {reader: lines}, for every folder on REV holding a .scopes file, and the WORN lines each wears."""
-    files = [PurePosixPath(p) for p in git(repo, "ls-tree", "-r", "--name-only", rev).splitlines() if p.endswith(".scopes")]
+    every = [PurePosixPath(p) for p in git(repo, "ls-tree", "-r", "--name-only", rev).splitlines()]
+    files = [f for f in every if f.suffix == ".scopes"]
     worn_at = {str(f.parent): lines_at(repo, rev, str(f)) for f in files if f.name == scopes.WORN}
     out = {}
     for f in files:
@@ -28,12 +29,19 @@ def things(repo, rev):
     for d in out:
         chain = [str(p) for p in reversed(PurePosixPath(d).parents)] + [d]
         worn[d] = [ln for p in chain for ln in worn_at.get(p, [])]
+    for f in every:
+        if f.suffix != ".scopes" and str(f.parent) in out:
+            out[str(f.parent)].setdefault(BYTES, []).append(f.name)
     return out, worn
 
 
+BYTES = "(bytes)"
+
+
 def held(readers):
-    """Whether anyone has looked at the bytes: a thing only a `release` reader speaks for is listed, not held."""
-    return any(r != "release" for r in readers)
+    """Who has the bytes: each reader that wrote a `hash.` line, and (bytes) when a file sits in the thing itself.
+    Empty means listed: something was said about it, and nobody here has read it."""
+    return [r for r, lines in sorted(readers.items()) if r == BYTES or any(ln.startswith("hash.") for ln in lines)]
 
 
 def find(repo, rev, asked):
