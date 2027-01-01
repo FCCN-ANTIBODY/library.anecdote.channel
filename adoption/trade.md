@@ -1,6 +1,6 @@
 # `trade` — the door for a working project
 
-`status: draft` — written 2026-09-13, from the [artist-lockers fitting](worked/artist-lockers.md).
+`status: draft` — written 2026-09-13, from the [artist-lockers fitting](https://github.com/FCCN-ANTIBODY/library.anecdote.channel/blob/91a80eb913cb2b300dad9becf9843be97b0c7593/adoption/worked/artist-lockers.md).
 
 **You are here because you have a thing that works.** A tool, a shop, a service, a template other
 people copy, a site that does a job. `trade` is *business, money or not* — the word covers the

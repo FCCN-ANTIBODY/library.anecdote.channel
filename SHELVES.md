@@ -178,7 +178,7 @@ Three open edges, in the order they will bite:
 - **A fragment's UI is not uniform.** A filesystem-backed branch can produce a rich exhibit. An
   IPFS-backed one may manage an index and nothing else, with the content reachable only by opening
   a bottle. So *"what a fragment looks like"* is per-store, and the build cannot assume. This is
-  [`OPEN.md` §11](OPEN.md) arriving from the other direction.
+  [`OPEN.md` §11](https://github.com/FCCN-ANTIBODY/library.anecdote.channel/blob/91a80eb913cb2b300dad9becf9843be97b0c7593/OPEN.md) arriving from the other direction.
 - **The build artifact may live on the branch.** A fragment cached into `build/` on the library
   branch is not odd — the branch is where that library's working material belongs, and keeping it
   there means `main` never carries another library's intermediates.

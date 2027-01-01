@@ -35,7 +35,7 @@ needed that door yet.
 
 A door gets written by fitting a real project and publishing what the fitting exposed.
 
-- [`worked/artist-lockers.md`](worked/artist-lockers.md) — the first. A Discord-sourced media
+- [`worked/artist-lockers.md`](https://github.com/FCCN-ANTIBODY/library.anecdote.channel/blob/91a80eb913cb2b300dad9becf9843be97b0c7593/adoption/worked/artist-lockers.md) — the first. A Discord-sourced media
   catalogue that had already built its own custody layer because ours did not exist.
 
 **Publish the fitting, not just the conclusion.** The conclusion ages into a recommendation nobody
@@ -118,7 +118,7 @@ assimilation.
 ### Expect one project to owe more than one category
 
 `trade` repository, `media` holdings, `voices`-shaped duties to the people inside it. There is
-nowhere to write that down yet — [`../OPEN.md` §10](../OPEN.md) — so record which obligations you
+nowhere to write that down yet — [`../OPEN.md` §10](https://github.com/FCCN-ANTIBODY/library.anecdote.channel/blob/91a80eb913cb2b300dad9becf9843be97b0c7593/OPEN.md) — so record which obligations you
 found rather than forcing a single word.
 
 ## What a door owes

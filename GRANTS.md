@@ -69,7 +69,7 @@ assimilation.
 
 ## What this settles
 
-[`OPEN.md` §3](OPEN.md) ended on a hinge and said so:
+[`OPEN.md` §3](https://github.com/FCCN-ANTIBODY/library.anecdote.channel/blob/91a80eb913cb2b300dad9becf9843be97b0c7593/OPEN.md) ended on a hinge and said so:
 
 > *So: **the `you` engine is not required — unless it is the way a grant to take something out of
 > the library is understood.** That is the whole hinge, and it is now the only version of this
@@ -96,7 +96,7 @@ say *private by default*, and that phrase will be misread by somebody eventually
 | scoped to | one origin | the repository |
 | listable from outside | **no** — nothing can ask your browser what it holds | **yes** — `git ls-remote` shows every branch to any reader |
 | obtained by default | no — bytes arrive because you fetched them | **yes** — `git clone` takes all of `refs/heads/*` |
-| exportable | **no** (the finding in [`adoption/worked/artist-lockers.md`](adoption/worked/artist-lockers.md)) | yes; that is what a branch is |
+| exportable | **no** (the finding in [`adoption/worked/artist-lockers.md`](https://github.com/FCCN-ANTIBODY/library.anecdote.channel/blob/91a80eb913cb2b300dad9becf9843be97b0c7593/adoption/worked/artist-lockers.md)) | yes; that is what a branch is |
 | survives the device | no | yes |
 
 So a branch gives **isolation** — the airlock property, real and worth having: *content not on the
@@ -276,7 +276,7 @@ reading. A reader holding their own key asks nobody.
 
 ## What this makes of the worked case
 
-[`adoption/worked/artist-lockers.md`](adoption/worked/artist-lockers.md) found that the project's
+[`adoption/worked/artist-lockers.md`](https://github.com/FCCN-ANTIBODY/library.anecdote.channel/blob/91a80eb913cb2b300dad9becf9843be97b0c7593/adoption/worked/artist-lockers.md) found that the project's
 Discord auth gate is cosmetic by construction: every reference ships inside the static HTML before
 the overlay is drawn, and **a static host cannot gate, it can only decorate.** That was recorded as
 a structural fact with no remedy.
@@ -340,7 +340,7 @@ So the mechanism is `anecdote.channel`'s, because that is where the artifact is 
 capability moves there. **The vocabulary is mostly there too** — more of it than this document first
 assumed, which is recorded below rather than quietly corrected.
 
-[`BOTTLES.md`](BOTTLES.md) already settled how that resolves, and its reasoning transfers without
+[`BOTTLES.md`](https://github.com/FCCN-ANTIBODY/library.anecdote.channel/blob/91a80eb913cb2b300dad9becf9843be97b0c7593/BOTTLES.md) already settled how that resolves, and its reasoning transfers without
 amendment:
 
 > **The table is not reproduced here**, and resisting the urge to leave a convenience copy is the
@@ -409,7 +409,7 @@ the line and not the composer's.
   design. What is genuinely unreconciled is the third: a Discord authorization has its own lifetime,
   set by somebody else, and nothing says what happens to a grant when the authorization behind it
   lapses.
-- **The RP-ID-versus-Tell collision.** [`OPEN.md` §4](OPEN.md) says the check belongs in
+- **The RP-ID-versus-Tell collision.** [`OPEN.md` §4](https://github.com/FCCN-ANTIBODY/library.anecdote.channel/blob/91a80eb913cb2b300dad9becf9843be97b0c7593/OPEN.md) says the check belongs in
   `anecdote.channel/docs/decisions.md` and that nobody has run it. Still true, and now more urgent,
   because the grant makes it load-bearing rather than theoretical.
 - **Revocation, which is narrower than it looked.** The grants panel already mints, touches and

@@ -140,7 +140,7 @@ to the same standard it holds everything else to.
 
 **One engine declares its peers: this one.** Every other row in the roster is `transcribed`, which
 means this document currently describes a convention with a single implementation. That is
-recorded honestly rather than smoothed over — see [`OPEN.md` §9](OPEN.md), which asks the question
+recorded honestly rather than smoothed over — see [`OPEN.md` §9](https://github.com/FCCN-ANTIBODY/library.anecdote.channel/blob/91a80eb913cb2b300dad9becf9843be97b0c7593/OPEN.md), which asks the question
 this design cannot answer from inside the library: whether `peers:` belongs in `residency.yml` at
 all, or whether residency and peerage are two axes that have been conflated because they happened
 to arrive in the same file.
