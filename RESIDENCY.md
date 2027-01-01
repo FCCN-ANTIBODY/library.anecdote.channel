@@ -42,7 +42,7 @@ Three pieces, accepted as specified:
    read as "public"**, and it closes at the *label* rather than the wing: one resident
    legitimately holds private working state and public downloads at the same time.
 
-Point 3 is a direct contribution to [`OPEN.md` §2](OPEN.md), which already argued that *public*
+Point 3 is a direct contribution to [`OPEN.md` §2](https://github.com/FCCN-ANTIBODY/library.anecdote.channel/blob/91a80eb913cb2b300dad9becf9843be97b0c7593/OPEN.md), which already argued that *public*
 and *discoverable* have to be separated the way *read* and *write* already are. Stagecraft
 proposed the mechanism; this is the acceptance it was owed.
 

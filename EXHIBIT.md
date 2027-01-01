@@ -200,4 +200,4 @@ server does not, and that is a property of the file server.
   name. Named, not answered.
 - **What a library branch exhibits when it cannot serve HTML at all.** A library backed by IPFS may
   have an index and no README to serve; the content is in the bottle, and opening the bottle is
-  what produces the exhibit. Recorded in [`OPEN.md` §11](OPEN.md).
+  what produces the exhibit. Recorded in [`OPEN.md` §11](https://github.com/FCCN-ANTIBODY/library.anecdote.channel/blob/91a80eb913cb2b300dad9becf9843be97b0c7593/OPEN.md).

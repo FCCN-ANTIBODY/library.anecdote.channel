@@ -195,7 +195,7 @@ understand what they copied? If adopting us made that harder for you, we would r
 Fitting a real project is the only way this document gets better, so the fittings are published
 rather than kept:
 
-- **[artist-lockers](adoption/worked/artist-lockers.md)** — a Discord-sourced media catalogue on
+- **[artist-lockers](https://github.com/FCCN-ANTIBODY/library.anecdote.channel/blob/91a80eb913cb2b300dad9becf9843be97b0c7593/adoption/worked/artist-lockers.md)** — a Discord-sourced media catalogue on
   GitHub Pages, with an IPFS pinning layer it had to build itself. The first fitting, and the
   reason the `trade` health row says *nobody is wedged into a workaround by a gap in our tools*.
 
@@ -209,11 +209,11 @@ rather than kept:
 | What does the `-enough` suffix promise? | [`jekyll-enough`](https://github.com/FCCN-ANTIBODY/jekyll-enough)'s `dependencies.test.mjs` |
 | What does living inside a library mean? | [`RESIDENCY.md`](RESIDENCY.md) |
 | Why is the README the front page, and how do I write one? | [`EXHIBIT.md`](EXHIBIT.md) |
-| What does a library need from a bottle? | [`BOTTLES.md`](BOTTLES.md) |
+| What does a library need from a bottle? | [`BOTTLES.md`](https://github.com/FCCN-ANTIBODY/library.anecdote.channel/blob/91a80eb913cb2b300dad9becf9843be97b0c7593/BOTTLES.md) |
 | Who speaks for a standing concern, and how? | [`SEATS.md`](SEATS.md) |
-| What is still unsolved here? | [`OPEN.md`](OPEN.md) |
+| What is still unsolved here? | [`OPEN.md`](https://github.com/FCCN-ANTIBODY/library.anecdote.channel/blob/91a80eb913cb2b300dad9becf9843be97b0c7593/OPEN.md) |
 | What is unsolved constellation-wide? | [`civic-node/OPEN-QUESTIONS.md`](https://github.com/FCCN-ANTIBODY/civic-node/blob/main/OPEN-QUESTIONS.md) |
-| Why was a cross-cutting thing decided that way? | [`anecdote.channel/docs/decisions.md`](https://github.com/FCCN-ANTIBODY/anecdote.channel/blob/main/docs/decisions.md) |
+| Why was a cross-cutting thing decided that way? | [`anecdote.channel/docs/decisions.md`](https://github.com/FCCN-ANTIBODY/anecdote.channel/blob/63e4d74a35f9985758bdf0fdb250d0c95f973355/docs/decisions.md) |
 
 ---
 

@@ -144,7 +144,7 @@ and proceeds anyway has not been helped by seeing it.
 It reserves the words and writes the health definitions, which is the part every library shares.
 
 **An operator's library declares its own**, in its own `advocate.yml`, one per category it
-actually holds *and* wants tended — which is fewer than it holds. [`OPEN.md` §7](OPEN.md) already
+actually holds *and* wants tended — which is fewer than it holds. [`OPEN.md` §7](https://github.com/FCCN-ANTIBODY/library.anecdote.channel/blob/91a80eb913cb2b300dad9becf9843be97b0c7593/OPEN.md) already
 records that seating is the operator's act and that a seat whose constituency was guessed is
 worse than an empty chair. Nothing here changes that; it only means the next person opening
 `advocate.yml` has the category rows to start from instead of a blank page.

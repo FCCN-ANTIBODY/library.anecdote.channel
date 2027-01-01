@@ -123,7 +123,7 @@ got it wrong.
 Local use is the other half and it is smaller-grained than a border: community farming, what a
 strip of ordinary residential parkland could be used for. The shapes are the same kind of object.
 
-**One thing to check before this is adopted.** [`OPEN.md` §8](OPEN.md) asks whether a library may
+**One thing to check before this is adopted.** [`OPEN.md` §8](https://github.com/FCCN-ANTIBODY/library.anecdote.channel/blob/91a80eb913cb2b300dad9becf9843be97b0c7593/OPEN.md) asks whether a library may
 be **constituency-bounded by geoJSON**. If `land` is a category, then the thing that bounds a
 library is also a thing a library holds. That is either elegant or circular and **nobody has
 looked.** It is the first question `land` should have to survive.

@@ -2,12 +2,11 @@
 permalink: /
 name: NAME
 agents: AGENTS.md
-open: OPEN.md
 ---
 
 # library.anecdote.channel
 
-[Adopting](ADOPTING.md) · [Categories](CATEGORIES.md) · [Residency](RESIDENCY.md) · [Seats](SEATS.md) · [Bottles](BOTTLES.md) · [Grants](GRANTS.md) · [Peers](PEERS.md) · [X-rays](XRAY.md) · [Exhibit](EXHIBIT.md) · [Open](OPEN.md)
+[Adopting](ADOPTING.md) · [Categories](CATEGORIES.md) · [Residency](RESIDENCY.md) · [Seats](SEATS.md) · [Bottles](https://github.com/FCCN-ANTIBODY/library.anecdote.channel/blob/91a80eb913cb2b300dad9becf9843be97b0c7593/BOTTLES.md) · [Grants](GRANTS.md) · [Peers](PEERS.md) · [X-rays](XRAY.md) · [Exhibit](EXHIBIT.md) · [Open](https://github.com/FCCN-ANTIBODY/library.anecdote.channel/blob/91a80eb913cb2b300dad9becf9843be97b0c7593/OPEN.md)
 
 **An engine, and the domain fact that goes with it.** A library keeps knowledge somebody gave it,
 enumerates what it has, and lends it out — and the lending needs nothing from the library at all.
@@ -70,12 +69,12 @@ of the bottle spec working by itself.
 is for — is *this library has it, and has had it since then*, and that requires holding the bytes.
 
 The bytes live in **bottles**, in **data-piles**. That is not an implementation preference; it is
-what makes the custody claim checkable, and it is worked out in [`OPEN.md` §5](OPEN.md).
+what makes the custody claim checkable, and it is worked out in [`OPEN.md` §5](https://github.com/FCCN-ANTIBODY/library.anecdote.channel/blob/91a80eb913cb2b300dad9becf9843be97b0c7593/OPEN.md).
 
 Two things follow that are easy to get backwards:
 
 - **The library does not own the bottle.** It holds one. The format, the renderings and the player
-  belong elsewhere — see [`BOTTLES.md`](BOTTLES.md), which is deliberately a list of requirements
+  belong elsewhere — see [`BOTTLES.md`](https://github.com/FCCN-ANTIBODY/library.anecdote.channel/blob/91a80eb913cb2b300dad9becf9843be97b0c7593/BOTTLES.md), which is deliberately a list of requirements
   and not a design.
 - **Holding is not adjudicating.** A bottle arriving as a *construction* rather than a clean seal
   should be visible as one, and that is the end of the library's involvement. *We want a way to
@@ -83,9 +82,9 @@ Two things follow that are easy to get backwards:
 
 Once it can hold bytes, a thing it can do that a mirror cannot: serve **web-cache bottles as a front
 end when the web is down**, topped up by intermittent connectivity and fast-forwarded to whoever
-already has an older copy. That role is adopted in [`BOTTLES.md`](BOTTLES.md) §3 and its open edge —
+already has an older copy. That role is adopted in [`BOTTLES.md`](https://github.com/FCCN-ANTIBODY/library.anecdote.channel/blob/91a80eb913cb2b300dad9becf9843be97b0c7593/BOTTLES.md) §3 and its open edge —
 whether serving your own captures and serving strangers' are one role or two — is
-[`OPEN.md` §6](OPEN.md).
+[`OPEN.md` §6](https://github.com/FCCN-ANTIBODY/library.anecdote.channel/blob/91a80eb913cb2b300dad9becf9843be97b0c7593/OPEN.md).
 
 ## Onboarding is ours, generally — and it is not ours exclusively
 
@@ -123,8 +122,8 @@ What this library has to keep straight, and the thing most likely to be got wron
   should be defended by the same instinct.
 
 The seam is still open and it is being worked out in `bottles.anecdote.channel`'s
-[`ONBOARDING.md`](https://github.com/FCCN-ANTIBODY/bottles.anecdote.channel/blob/main/ONBOARDING.md),
-alongside [`OPEN.md` §8](OPEN.md) here.
+[`ONBOARDING.md`](https://github.com/FCCN-ANTIBODY/bottles.anecdote.channel/blob/8362685672441ec709ff4bae47c0d7cfe387f336/ONBOARDING.md),
+alongside [`OPEN.md` §8](https://github.com/FCCN-ANTIBODY/library.anecdote.channel/blob/91a80eb913cb2b300dad9becf9843be97b0c7593/OPEN.md) here.
 
 ## Real libraries, and redundancy
 
@@ -176,14 +175,14 @@ starting from a blank page.
 | `you.anecdote.channel` | `.you-engine` | a person authorizing against it | **the node mounts it, not the library — [`GRANTS.md`](GRANTS.md)** |
 
 `.bottles-engine` is **not mounted** and nothing here depends on it yet.
-[`BOTTLES.md`](BOTTLES.md) is what this library needs from it, and the repository now exists to
+[`BOTTLES.md`](https://github.com/FCCN-ANTIBODY/library.anecdote.channel/blob/91a80eb913cb2b300dad9becf9843be97b0c7593/BOTTLES.md) is what this library needs from it, and the repository now exists to
 answer that: [`FCCN-ANTIBODY/bottles.anecdote.channel`](https://github.com/FCCN-ANTIBODY/bottles.anecdote.channel).
 
 **And "consumer" does not mean downstream.** The library consumes bottles by being **stacked with
 them on a node repository** — a civic node, a station node, or a pure communications node. They meet
 on a node; neither repository is upstream of the other. That distinction is what puts the onboarding
 boundary in the right place, below.
-[`BOTTLES.md`](BOTTLES.md) is what this library would need from it, written as a consumer so that
+[`BOTTLES.md`](https://github.com/FCCN-ANTIBODY/library.anecdote.channel/blob/91a80eb913cb2b300dad9becf9843be97b0c7593/BOTTLES.md) is what this library would need from it, written as a consumer so that
 provisioning the repository has something to build against.
 
 ## What it is mounted *into*, and what it provides
@@ -211,5 +210,5 @@ Three things worth knowing without opening either:
 
 ## Open
 
-Live questions, one of them large. See [`OPEN.md`](OPEN.md). §1 (does `library` subsume `bottles`)
+Live questions, one of them large. See [`OPEN.md`](https://github.com/FCCN-ANTIBODY/library.anecdote.channel/blob/91a80eb913cb2b300dad9becf9843be97b0c7593/OPEN.md). §1 (does `library` subsume `bottles`)
 has been answered from outside — it does not — but the constellation decision record is still owed.
