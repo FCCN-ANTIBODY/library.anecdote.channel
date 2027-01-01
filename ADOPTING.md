@@ -212,7 +212,7 @@ rather than kept:
 | What does a library need from a bottle? | [`BOTTLES.md`](https://github.com/FCCN-ANTIBODY/library.anecdote.channel/blob/91a80eb913cb2b300dad9becf9843be97b0c7593/BOTTLES.md) |
 | Who speaks for a standing concern, and how? | [`SEATS.md`](SEATS.md) |
 | What is still unsolved here? | [`OPEN.md`](https://github.com/FCCN-ANTIBODY/library.anecdote.channel/blob/91a80eb913cb2b300dad9becf9843be97b0c7593/OPEN.md) |
-| What is unsolved constellation-wide? | [`civic-node/OPEN-QUESTIONS.md`](https://github.com/FCCN-ANTIBODY/civic-node/blob/main/OPEN-QUESTIONS.md) |
+| What is unsolved constellation-wide? | [`civic-node/OPEN-QUESTIONS.md`](https://github.com/FCCN-ANTIBODY/civic-node/blob/424c81708e32866ff1ecf3eac1835eb881aa3c21/OPEN-QUESTIONS.md) |
 | Why was a cross-cutting thing decided that way? | [`anecdote.channel/docs/decisions.md`](https://github.com/FCCN-ANTIBODY/anecdote.channel/blob/63e4d74a35f9985758bdf0fdb250d0c95f973355/docs/decisions.md) |
 
 ---
