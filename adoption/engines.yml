@@ -1,40 +1,9 @@
-# engines.yml -- the roster, for agents.
-#
-# WHAT THIS IS. One file an adopter's agent can read to learn what our things are
-# called, what each one gains you, and what it leans on -- without cloning eleven
-# repositories to find out. The prose door is ../ADOPTING.md; this is the same map in
-# the form a program can act on.
-#
-# WHAT THIS IS NOT. Authority. Every engine owns its own facts, in its own
-# residency.yml, and this file is a CATALOGUE of those facts -- held to exactly the
-# standard the library holds every other catalogue to. So every row carries
-# `declared:`:
-#
-#     declared: <path>    read from that engine's own file. The engine owns the row.
-#     declared: transcribed   a person read that engine's prose and wrote this down.
-#                             A debt with a name, and a small owed pull request.
-#
-# A transcribed row is DELETED the day the engine ships its own declaration -- not kept
-# as a fallback, because a stale fallback that agrees with nothing is worse than an
-# absent row. An absent row is visibly absent. Reasoning: ../PEERS.md, "the second
-# surface".
-#
-# SHAPE. Three flat top-level blocks -- nodes, instruments, then edges -- rather than
-# peers nested
-# under engines. Flat on purpose: the readers that consume residency files in this
-# constellation are small hand-written parsers, not YAML libraries, and an edge list is
-# what they can already read. It is also the better form for the question actually
-# being asked, which is about relationships and not about containment.
-#
+# the roster, for agents.
 # status: draft -- written 2026-09-13.
 
 version: 1
 
 # ========================================================================= engines ==
-# kind:      engine | template | action | origin | node-kind
-# maturity:  running | designed | draft | skeleton | unstated
-#            `unstated` means the repository has not said, NOT that it is immature.
-# mount:     the submodule path a node uses, or `-` for things that are not mounted.
 engines:
   - engine: bottles
     repo: FCCN-ANTIBODY/bottles.anecdote.channel
@@ -180,23 +149,6 @@ engines:
     source: "station-node/README.md -- what is mounted here"
 
 # ===================================================================== instruments ==
-# NOT ENGINES. Libraries you import, not machinery you mount -- no `.X-engine` path, no
-# residency, no category. Listed here because nothing in the engines block above would
-# lead an adopter to them, and for a project that already refuses frameworks they are
-# the most directly adoptable thing in the constellation.
-#
-# THE SUFFIX IS A PROMISE: enough of that tool to do the work HERE, with nothing
-# installed. The real tool needs a machine; these need a tab. The membership test is
-# mechanical and shipped as a suite (jekyll-enough/dependencies.test.mjs) -- the modules
-# import each other and nothing else, not a package, not a node: builtin, not a file
-# outside the repository. What ends a member is not a bad feature, it is an import.
-#
-# state: repo | in-origin | designed | new-work | intended
-#   repo       has its own address
-#   in-origin  built, living inside anecdote.channel
-#   designed   worked out and decided, not built
-#   new-work   would not be an extraction. Named so nobody assumes it is cheap
-#   intended   named, nothing more
 instruments:
   - instrument: jekyll-enough
     repo: FCCN-ANTIBODY/jekyll-enough
@@ -228,9 +180,6 @@ instruments:
     gives: "the encryption factory -- the pile's crypto core, almost entirely WebCrypto-native"
     without: "a seal step that only exists inside somebody's CI"
     # The one gap is the age seed-wrap: subtle has X25519 and not ChaCha20-Poly1305.
-    # Resolved rather than worked around -- native-local at rest, `age` synthesized only
-    # on export, because age is needed at the HANDOFF boundary and nowhere else. A pile
-    # that stays yours needs no age at all.
     declared: transcribed
     source: "anecdote.channel/docs/git-enough.md -- the crux: the encryption factory"
 
@@ -247,9 +196,7 @@ instruments:
     state: new-work
     gives: "a shell interpreter -- control flow, test, echo, assignment, redirection"
     without: "the one workflow bucket nothing else closes"
-    # Named with its warning attached: this would be NEW WORK, not an extraction, and it
-    # is not the whole answer even for the bucket it targets. Recorded so nobody costs it
-    # like the others.
+    # Named with its warning attached.
     declared: transcribed
     source: "anecdote.channel/docs/origin.md; docs/actions-enough.md"
 
@@ -286,16 +233,6 @@ instruments:
     source: "anecdote.channel/docs/origin.md"
 
 # =========================================================================== peers ==
-# One row per EDGE. `of:` is the engine that has the dependency; `peer:` is what it
-# leans on.
-#
-# `for:` names the verbs OF `of:` that stop working -- never the product. A dependency
-# of a verb is not a dependency of a product. `without:` finishes the sentence, and if
-# it reads as a description of something broken then `strength` was wrong.
-#
-# strength: required | optional | vendored
-#   vendored = `of:` ALREADY MOUNTS the peer. Do not mount a second copy; two pins
-#   drift, and the second one is invisible from a .gitmodules at the node root.
 peers:
   - of: library
     peer: bottles
@@ -365,11 +302,3 @@ peers:
     source: "bottles.anecdote.channel/README.md -- not all bottle making is library behaviour"
 
 # ============================================================================ notes ==
-# THE MISSING ROWS ARE THE INTERESTING ONES. antidote and journal declare no edges here
-# because nothing sourced says what they lean on -- not because they lean on nothing.
-# An absent edge is an unanswered question, and the honest way to record it is to leave
-# the row out rather than to guess a strength.
-#
-# One engine in this file declares its own peers: library. Every other `declared:
-# transcribed` is a small owed pull request against that engine, and PEERS.md is what
-# such a pull request would implement.

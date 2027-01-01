@@ -1,7 +1,4 @@
-# advocate.yml — who speaks for this node's continuance.
-#
-# DRAFT, and Autumn's to sharpen. A constituency cannot be guessed; the voices below are
-# the part most worth rewriting. Stubbed 2026-09-03 alongside the repo itself.
+# who speaks for this node's continuance.
 
 version: 1
 
@@ -13,9 +10,7 @@ mission: >
 advocates:
   # ---------------------------------------------------------------------------------------
   - name: clerk
-    # Named in the design before the repo existed. NOT a librarian and not a curator: the
-    # clerk writes down what it saw, so that a later agent does not spend its tokens
-    # rediscovering what an earlier one already learned.
+    # Named in the design before the repo existed.
     session: local
     mission: >
       Synthesise what is actually in the stacks, from what was actually observed, so someone
@@ -54,8 +49,7 @@ advocates:
 
   # ---------------------------------------------------------------------------------------
   - name: no-card
-    # The seat that exists because the property is easy to lose by accident. Every feature
-    # request that starts "the library should just check..." lands here first.
+    # The seat that exists because the property is easy to lose by accident.
     session: local
     mission: >
       Keep borrowing possible with this software switched off.
@@ -92,13 +86,7 @@ advocates:
 
   # ---------------------------------------------------------------------------------------
   - name: stacks
-    # Seated 2026-09-11 from the petition `how-a-library-stores-what-it-holds.md`, which asked
-    # for this explicitly: "I want the library to know about that as a concept because I think
-    # we should study that as an advocate seed." A seat rather than an OPEN.md section, because
-    # what was asked for was ONGOING STUDY, and a seat is the thing that keeps looking.
-    #
-    # Constituency and voice are RELAYED — the operator's own words, carried, not simulated.
-    # Still hers to sharpen.
+    # Seated 2026-09-11 from the petition `how-a-library-stores-what-it-holds.md`, which asked for this explicitly.
     session: local
     mission: >
       Study where this library's bytes may sit, keep `store:` a word rather than a driver

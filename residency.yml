@@ -1,30 +1,9 @@
-# residency.yml — read from two ends.
-#
-# `wants:` and `serves:` are what THIS engine asks of a node that mounts it. They are
-# the resident half, and they are the same vocabulary `.stagecraft-engine` uses — a
-# library engine is not privileged for being a library.
-#
-# `provides:` is the other half, and it is new here: what a library OFFERS to the
-# residents who take up residency inside it. One file, because a node reading a mounted
-# engine should learn the whole arrangement in one read, and a provider declaring itself
-# somewhere else would be a second surface that can disagree with the first.
-#
-# The resident's NAME is not declared: it comes from the mount path, so `.library-engine`
-# is the claim and nothing can disagree with it.
-#
-# THE CLAIM IS A MENU, NOT A STARTUP SCRIPT. Nothing here starts because the engine was
-# mounted. A node that never wants advocate rounds never runs one and is never told off
-# about it.
-#
-# Reasoning: RESIDENCY.md.
+# read from two ends.
 
 version: 1
 resident: library           # informational; the mount path is what counts
 
 # ---------------------------------------------------------------------- storage --
-# Labels and their properties. The host binds a label to a path and answers `label ->
-# path` at runtime. This file never names a directory, and the host never guesses an
-# intent.
 wants:
   - label: stacks
     holds: "the bottles this library actually holds — the bytes custody is a claim about"
@@ -50,52 +29,30 @@ wants:
 
   - label: petitions
     holds: "correspondence filed by library address, aimed at repositories this library knows the name of"
-    # `private` today means only that no reader has been promised. It does not mean
-    # secret, and a filer should write as though it flips.
+    # `private` today means only that no reader has been promised.
     lifecycle: durable
     disposition: private
 
 # --------------------------------------------------------------------- provision --
-# What this engine offers a host: a library, and the terms other residents get.
 provides:
   - facility: library
 
-    # CANONICAL, not merely a default. An outside tool should be able to guess where
-    # the library is and be right, with no lookup and nobody to ask. Overriding is
-    # allowed and boring — a node running two libraries obviously needs to.
+    # CANONICAL, not merely a default.
     prefix: library
 
-    # The word for a thing that used to be an assumption. Not an abstraction layer,
-    # and there is no driver interface behind it: `filesystem` is the only value
-    # anything implements. A library with `store: ipfs` and NO `prefix:` is the case
-    # this key exists to make sayable — see RESIDENCY.md, and the unanswered petition
-    # `how-a-library-stores-what-it-holds.md`.
+    # The word for a thing that used to be an assumption.
     store: filesystem
 
-    # The three relationships a library has. Listed so that a host — or an auditor —
-    # can see which ones this provider is actually offering, rather than inferring
-    # them from what happens to work.
+    # The three relationships a library has.
     admits:
       - holding         # the library points at your repository; the content stays inert
       - contributing    # you file something and it becomes the library's
       - residency       # you live here and keep working; you get a wing
 
-    # A wing is named by the mount that claimed it, so it always begins with `.` and
-    # can never collide with a bare-word category. Stated rather than left to luck.
+    # A wing is named by the mount that claimed it, so it always begins with `.` and can never collide…
     wings: ".<name>-engine"
 
 # ------------------------------------------------------------------------ peers --
-# What OTHER engines this one leans on, and what stops working without them.
-#
-# Never "this engine requires that engine". A dependency of a VERB is not a dependency
-# of a product -- stagecraft's residency file wrote that rule first and it is inherited
-# here verbatim. So each entry names the verbs of THIS engine that the peer serves, and
-# `without:` finishes the sentence: what an adopter still has if they never take it.
-#
-# `without:` is mandatory and may not be empty. If it reads as a description of
-# something broken, `strength` was wrong and the entry should have said `required`.
-#
-# Referee, and the full schema: PEERS.md.
 
 peers:
   - peer: bottles
@@ -104,10 +61,7 @@ peers:
     for: [holding, custody]
     without: "a catalogue -- it can point at things, it cannot claim to hold them"
     mount: none
-    # The load-bearing one. A library that only points at things is a catalogue; the
-    # distinguishing claim custody is FOR is `this library has it, and has had it since
-    # then`, and that requires the bytes. It is still `optional` because a catalogue is
-    # a real and useful thing, not a broken library.
+    # The load-bearing one. A library that only points at things is a catalogue.
     source: "README.md -- Holding, and the bytes it does not have; BOTTLES.md"
 
   - peer: data-pile
@@ -115,8 +69,7 @@ peers:
     strength: optional
     for: [custody]
     without: "bottles in a directory -- they open, and nothing about them is provable later"
-    # A template to fork, never our copy to mount. Custody is checkable because the pile
-    # is where the bytes sat; that is the argument, not a storage preference.
+    # A template to fork, never our copy to mount.
     mount: none
     source: "OPEN.md 5 -- the library keeps its bottles in data-piles"
 
@@ -125,9 +78,7 @@ peers:
     strength: optional
     for: [discoverability]
     without: "an honest enumeration that nobody has been told about"
-    # The asymmetry that makes a library worth plugging in: an Atlas has to go and BUILD
-    # an index, and a library is already listing what is inside it. Discoverable and
-    # joinable stay separate decisions -- listing is not admitting.
+    # The asymmetry that makes a library worth plugging in: an Atlas has to go and BUILD an index, and a library…
     mount: none
     source: "README.md -- What a library is for; OPEN.md 2"
 
@@ -136,9 +87,7 @@ peers:
     strength: vendored
     for: [rounds, seats]
     without: "nothing -- it is already mounted inside this engine, at .library-engine/.advocate-engine"
-    # VENDORED, and saying so is the point. A host that does not know will mount a second
-    # copy at a second pin and the two will drift. `serves: rounds` below resolves inside
-    # this engine for the same reason: the host should not have to know where it sits.
+    # VENDORED, and saying so is the point.
     mount: vendored
     source: "SEATS.md; the serves: rounds entry below"
 
@@ -147,11 +96,7 @@ peers:
     strength: optional
     for: [checkout-requests]
     without: "self-service stocking and self-service lending, which is the design and not a fallback"
-    # Deliberately weak, and it should stay weak. The ONLY real reason to talk to a
-    # library is to ask for a specific checkout -- put my name on the signers, with an
-    # expiration -- and a request to amend a list is not an authentication. Whether the
-    # Tell is the control point for that is `probably` in OPEN.md 4 and unresolved; if
-    # this entry ever hardens to `required`, the no-library-card rule has been lost.
+    # Deliberately weak, and it should stay weak.
     mount: none
     source: "OPEN.md 4 -- the Tell is the authentication control point, probably"
 
@@ -159,20 +104,9 @@ peers:
 serves:
   - service: rounds
     for: "the advocate seats this library dispatches — which seats exist, and what each attends, is the library's to say"
-    # PERIODIC, and no host implements this yet. A relay is a listener: up or down,
-    # health is a socket. A round fires, does a bounded amount of work, writes, and
-    # exits — and a host that keeps services alive would respawn it forever.
-    #
-    # Declared anyway, because a menu item a host cannot order from is legible and
-    # refusable, which is better than an unstated want. It should be petitioned for,
-    # not built around. Do NOT install a keep-alive job against this entry.
+    # PERIODIC, and no host implements this yet. A relay is a listener: up or down, health is a socket.
     kind: periodic
-    #
-    # Resolved inside THIS engine: the advocate engine is mounted here, so the path is
-    # `.library-engine/.advocate-engine/...` from the node's root and the host does not
-    # have to know that. `--max 2` is the budget — seats served per firing, stalest
-    # first, the rest waiting. It is written here and nowhere else on purpose: a second
-    # key restating the number is a thing that can drift from the command that uses it.
+    # Resolved inside THIS engine.
     start: ".advocate-engine/bin/round.sh --max 2"
     every: weekly
     required-for: []               # nothing this library does depends on a round having run
@@ -182,11 +116,3 @@ serves:
     sample: none
 
 # ------------------------------------------------------------------------- notes --
-# The node owns the CPU, the clock and the credential. This file says what the library
-# would like to run; whether anything runs at all is the node's answer and nobody
-# else's. That separation is the whole reason the block is here rather than in a
-# scheduler somewhere.
-#
-# And every one of these must stay runnable BY HAND. `.advocate-engine/bin/round.sh`
-# has to keep working from a terminal with no host process anywhere. The moment a round
-# only runs when a node starts it, the node has become a dependency.

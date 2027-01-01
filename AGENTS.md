@@ -43,3 +43,6 @@ Design notes, research, plans and experiments go in `notes/`, not in this repo. 
 you write. `update = none` keeps CI, and anyone who mounts this repo, from trying to fetch it.
 
 A comment or a data file here that names `OPEN.md` or `BOTTLES.md` means the file of that name in `notes/library.anecdote.channel/study/`.
+
+Comments in code and config are one line. Anything longer goes in `notes/library.anecdote.channel/comments/`, one note per source file at
+the same path, which is where the long comments that used to be here went.
